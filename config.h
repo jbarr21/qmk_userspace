@@ -12,6 +12,13 @@
 #define HOLD_ON_OTHER_KEY_PRESS_PER_KEY
 #define PERMISSIVE_HOLD_PER_KEY
 
+// Resolve home-row mods as taps immediately during fast typing. The Fingerpunch
+// branch used for Sweeeeep lacks Flow Tap, so it keeps its existing behavior.
+#if !defined(KEYBOARD_fingerpunch_sweeeeep)
+    #define FLOW_TAP_TERM 150
+    #define LAYER_TAP_FLOW_TAP_TERM 100
+#endif
+
 #define ONESHOT_TIMEOUT 5000
 // #define BILATERAL_COMBINATIONS
 // #define BILATERAL_COMBINATIONS_PER_KEY
